@@ -41,20 +41,23 @@ const Skills = () => {
         dark:bg-light dark:text-dark lg:p-6 md:p-4 xs:text-xs xs:p-2
         "
         >
-          Web
+          Data&nbsp;Analytics
         </motion.div>
 
-        <Skill name="HTML" x="-20vw" y="2vw" />
-        <Skill name="Tailwind" x="-5vw" y="-10vw" />
-        <Skill name="JavaScript" x="20vw" y="6vw" />
-        <Skill name="TypeScript" x="0vw" y="12vw" />
-        <Skill name="Next.js" x="-20vw" y="-15vw" />
-        <Skill name="Gatsby" x="15vw" y="-12vw" />
-        <Skill name="Git" x="-35vw" y="-5vw" />
-        <Skill name="UI / UX" x="32vw" y="-5vw" />
-        <Skill name="Node.js" x="0vw" y="-20vw" />
-        <Skill name="React" x="-25vw" y="18vw" />
-        <Skill name="Framer Motion" x="28vw" y="18vw" />
+        <Skill name="Python" x="-20vw" y="2vw" />
+        <Skill name="SQL" x="-5vw" y="-10vw" />
+        <Skill name="R" x="20vw" y="6vw" />
+        <Skill name="Java" x="0vw" y="12vw" />
+        <Skill name="SAP ABAP" x="-20vw" y="-15vw" />
+        <Skill name="MySQL" x="15vw" y="-12vw" />
+        <Skill name="MongoDB" x="-35vw" y="-5vw" />
+        <Skill name="Power BI" x="32vw" y="-5vw" />
+        <Skill name="Tableau" x="0vw" y="-20vw" />
+        <Skill name="Alteryx" x="-25vw" y="18vw" />
+        <Skill name="Excel" x="28vw" y="18vw" />
+        <Skill name="Data Modelling" x="18vw" y="-18vw" />
+        <Skill name="AWS" x="-30vw" y="15vw" />
+        <Skill name="Git & GitHub" x="30vw" y="12vw" />
       </div>
     </>
   );

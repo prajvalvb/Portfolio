@@ -203,7 +203,6 @@ export default function Articles() {
               View Projects
             </Link>
           </div>
-          <HireMe2 />
         </Layout>
       </main>
     </>

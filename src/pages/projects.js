@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { HireMe2 } from "@/components/HireMe2";
 
-import proj1 from "../../public/images/projects/clay-theme.png";
+import proj1 from "../../public/images/projects/ba-dashboard.jpg";
 import loading from "../../public/images/articles/GTA6-VICE.gif";
 
 import TransitionEffect from "@/components/TransitionEffect";
@@ -47,7 +47,7 @@ const MovingImg = ({ title, img, link }) => {
           src={img}
           ref={imgRef}
           alt={title}
-          className="w-96 h-auto z-10 hidden absolute rounded-lg md:!hidden"
+          className="w-full h-full z-10 hidden rounded-lg md:!hidden"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1, transition: { duration: 0.2 } }}
           style={{
@@ -165,12 +165,12 @@ lg:p-8 xs:rounded-2xl  xs:rounded-br-3xl xs:p-4
   );
 };
 
-const Project = ({ title, type, img, link, tools }) => {
+const Project = ({ title, type, img, link, tools, description }) => {
   return (
     <article
-      className="relative flex w-full flex-col items-center justify-center rounded-2xl  rounded-br-2xl 
+      className="relative flex w-full flex-col items-center justify-between rounded-2xl  rounded-br-2xl 
       border  border-solid  border-dark bg-light p-6  shadow-2xl dark:border-light dark:bg-dark 
-      xs:p-4
+      xs:p-4 min-h-[360px]
       "
     >
       <div
@@ -179,21 +179,23 @@ const Project = ({ title, type, img, link, tools }) => {
         xs:rounded-[1.5rem]"
       />
 
-      <Link
-        href={link}
-        className="w-full cursor-pointer overflow-hidden rounded-lg"
-      >
-        <FramerImage
-          src={img}
-          alt={title}
-          className="h-auto w-full"
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.2 }}
-          sizes="(max-width: 768px) 100vw,
+      {img && (
+        <Link
+          href={link}
+          className="w-full cursor-pointer overflow-hidden rounded-lg"
+        >
+          <FramerImage
+            src={img}
+            alt={title}
+            className="h-auto w-full object-cover"
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.2 }}
+            sizes="(max-width: 768px) 100vw,
               (max-width: 1200px) 50vw,
               33vw"
-        />
-      </Link>
+          />
+        </Link>
+      )}
       <div className="mt-4 flex w-full flex-col items-start justify-between">
         <span className="text-xl font-medium text-primary dark:text-light lg:text-lg md:text-base">
           {type}
@@ -207,7 +209,12 @@ const Project = ({ title, type, img, link, tools }) => {
             {title}
           </h2>
         </Link>
-        <div className="flex w-full items-center  justify-between">
+        {description && (
+          <p className="mb-2 text-base font-medium text-dark dark:text-light sm:text-sm">
+            {description}
+          </p>
+        )}
+        <div className="mt-auto flex w-full items-center justify-between">
           <Link
             href={link}
             className="rounded-lg
@@ -244,59 +251,52 @@ export default function Projects() {
       >
         <Layout className="pt-16">
           <AnimatedText
-            text="Imagination Transforms the World ✨"
-            className="mb-16 !text-8xl !leading-tight lg:!text-7xl sm:mb-8 sm:!text-6xl xs:!text-4xl"
+            text="Data Projects That Tell a Story 📈"
+            className="mb-16 !text-4xl !leading-tight lg:!text-7xl sm:mb-8 sm:!text-6xl xs:!text-4xl"
           />
           <div className="grid grid-cols-12 gap-24 gap-y-32 xl:gap-x-16 lg:gap-x-8 md:gap-y-24 sm:gap-x-0">
             <div className="col-span-12">
               <FeaturedProject
-                type="Design & Development"
-                tools="HTML | CSS | JavaScript | Gatsby"
-                title="Clay - Gatsby Theme"
-                summary="Image-centric Gatsby theme for publishers, portfolio, photographers blogs and more."
+                type="Business Intelligence & Dashboards"
+                tools="Tableau | Data Visualization | Analytics"
+                title="LinkedIn Analytics Dashboard"
                 img={proj1}
-                date="2023"
-                link="/projects/clay-gatsby-theme"
-                github="https://travislord.xyz/projects/clay-gatsby-theme"
+                date="2024"
+                link="https://www.linkedin.com/in/prajwal-bharti-2000/"
+                github="https://github.com/prajvalvb"
               />
             </div>
             <div className="col-span-6 sm:col-span-12">
               <Project
-                type="Design & Development"
-                tools="HTML | CSS | JavaScript | Gatsby"
-                title="Clay - Gatsby Theme"
-                img={proj1}
-                date="2023"
-                link="/projects/clay-gatsby-theme"
-                github="https://travislord.xyz/projects/clay-gatsby-theme"
+                type="Machine Learning & Predictive Modelling"
+                tools="Python | R | Classification & Regression"
+                title="Advanced Analytics Project"
+                img={""}
+                date="2024"
+                description="Implemented Decision Tree and kNN models on UCI Heart Disease data, and built regression models to predict student performance, including full EDA, feature engineering, and model evaluation."
+                link="https://www.linkedin.com/in/prajwal-bharti-2000/"
+                github="https://github.com/prajvalvb"
               />
             </div>
             <div className="col-span-6 sm:col-span-12">
               <Project
-                type="Design & Development"
-                tools="HTML | CSS | JavaScript | Gatsby"
-                title="Clay - Gatsby Theme"
-                img={proj1}
-                date="2023"
-                link="/projects/clay-gatsby-theme"
-                github="https://travislord.xyz/projects/clay-gatsby-theme"
+                type="Analytics & Data Engineering"
+                tools="MongoDB | Aggregation Pipelines | Data Modelling"
+                title="MongoDB Concert Analytics Project"
+                description="Designed and implemented a document-based database for 1,000+ concert records, using advanced MongoDB aggregation pipelines to analyze profitability, attendance, and media influence."
+                img={""}
+                date="2024"
+                link="https://www.linkedin.com/in/prajwal-bharti-2000/"
+                github="https://github.com/prajvalvb"
               />
             </div>
           </div>
 
           <div>
-            <ul className="flex flex-col items-center relative pt-16">
-              <Article
-                title="Adding more soon, thanks for the interest!"
-                img={loading}
-                time="1 min read"
-                date=""
-                link="https://github.com/lilxyzz/"
-              />
-            </ul>
+            
 
             <div className="mt-2 flex items-center justify-between gap-3 grid-cols-2">
-              <Link
+              {/* <Link
                 href="/articles/"
                 target={"_self"}
                 className={`flex items-center rounded-lg border-2 border-solid bg-light p-2.5 px-6 text-lg font-semibold
@@ -306,20 +306,8 @@ export default function Projects() {
              `}
               >
                 View Articles
-              </Link>
-              <Link
-                href="/about/"
-                target={"_self"}
-                className={`flex items-center rounded-lg border-2 border-solid bg-dark p-2.5 px-6 text-lg font-semibold
-            capitalize text-light hover:border-dark hover:bg-transparent hover:text-dark 
-            dark:bg-light dark:text-dark dark:hover:border-light dark:hover:bg-dark dark:hover:text-light
-            md:p-2 md:px-4 md:text-base
-             `}
-              >
-                Get To Know Me
-              </Link>
+              </Link> */}
             </div>
-            <HireMe2 />
           </div>
         </Layout>
       </main>
